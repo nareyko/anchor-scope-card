@@ -1,6 +1,8 @@
 /**
  * Pure domain model for the Anchor Scope / Chain Length / Swing Radius Cockpit Card.
  * Scope ratio S = rode length / effective depth (charted depth + tide rise + bow roller height).
+ * The rode is sized for that deepest case; the swing circle is computed for low water, where the
+ * same rode reaches farther from the anchor.
  */
 
 export const LOCALES = Object.freeze([
@@ -46,6 +48,16 @@ const FT_PER_M = 3.280839895;
 export function effectiveDepthM({ depth_m = 0, tide_rise_m = 0, bow_height_m = 0 } = {}) {
   const D = Number(depth_m) + Number(tide_rise_m) + Number(bow_height_m);
   return Number.isFinite(D) && D > 0 ? D : 0;
+}
+
+/**
+ * Shallowest depth the same rode will see: charted depth + bow roller height, without the tide rise.
+ * A negative tide entry (possible through a shared link) is kept, because it makes the water lower.
+ * @param {{ depth_m?: number, tide_rise_m?: number, bow_height_m?: number }} input
+ * @returns {number}
+ */
+export function lowWaterDepthM({ depth_m = 0, tide_rise_m = 0, bow_height_m = 0 } = {}) {
+  return effectiveDepthM({ depth_m, tide_rise_m: Math.min(0, Number(tide_rise_m) || 0), bow_height_m });
 }
 
 /**
@@ -99,22 +111,24 @@ export function swingDiameterM(R) {
 
 /**
  * Full scope computation for the selected ratio plus a comparison table at 3:1 / 5:1 / 7:1.
+ * L comes from D (high water). H, R and the diameter come from Dmin (low water).
  * @param {Partial<typeof DEFAULT_CARD_STATE>} state
- * @returns {{ D: number, L: number, H: number, R: number, diameter: number, scope_ratio: number, valid: boolean, table: Array<{ ratio: number, L: number, H: number, R: number, diameter: number, valid: boolean }> }}
+ * @returns {{ D: number, Dmin: number, L: number, H: number, R: number, diameter: number, scope_ratio: number, valid: boolean, table: Array<{ ratio: number, L: number, H: number, R: number, diameter: number, valid: boolean }> }}
  */
 export function computeScope(state = {}) {
   const merged = { ...DEFAULT_CARD_STATE, ...state };
   const D = effectiveDepthM(merged);
+  const Dmin = lowWaterDepthM(merged);
   const scope_ratio = Number(merged.scope_ratio) > 0 ? Number(merged.scope_ratio) : 5;
   const L = rodeLengthM(D, scope_ratio);
-  const H = horizontalDistanceM(L, D);
+  const H = horizontalDistanceM(L, Dmin);
   const R = swingRadiusM(H, merged.loa_m);
   const diameter = swingDiameterM(R);
   const valid = L > D;
 
   const table = TABLE_RATIOS.map((ratio) => {
     const tL = rodeLengthM(D, ratio);
-    const tH = horizontalDistanceM(tL, D);
+    const tH = horizontalDistanceM(tL, Dmin);
     const tR = swingRadiusM(tH, merged.loa_m);
     return {
       ratio,
@@ -126,7 +140,7 @@ export function computeScope(state = {}) {
     };
   });
 
-  return { D, L, H, R, diameter, scope_ratio, valid, table };
+  return { D, Dmin, L, H, R, diameter, scope_ratio, valid, table };
 }
 
 export function metersToFeet(m) {

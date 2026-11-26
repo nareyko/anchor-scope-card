@@ -226,6 +226,7 @@ function renderLocaleCopy() {
   setText("lbl-big-swing", copy.bigSwing);
   setText("lbl-big-diameter", copy.bigDiameter);
   setText("out-table-title", copy.tableTitle);
+  setText("out-swing-note", copy.swingNote);
   setText("out-checklist-title", copy.checklistTitle);
   setText("out-guidance-title", copy.guidanceTitle);
   setText("out-guidance-body", copy.guidanceBody);
@@ -291,7 +292,7 @@ function renderSheetValues() {
   setText("out-waters-badge", watersDisplay.toUpperCase());
   setText("out-rode-kind", rodeLabel);
   setText("out-d-value", `D ${formatLength(result.D, unit)}`);
-  setText("out-d-line", `D = ${formatLength(result.D, unit)}`);
+  setText("out-d-line", `D = ${formatLength(result.D, unit)} · Dmin = ${formatLength(result.Dmin, unit)}`);
   setText("out-scope", `${result.scope_ratio}:1`);
   setText("out-rode", formatLength(result.L, unit));
   setText("out-swing", formatLength(result.R, unit));

@@ -63,6 +63,7 @@ const PACKS = {
     coursesLinkLabel: "FairHelm Courses",
     vhfLinkLabel: "Free VHF Simulator",
     invalidScopeNote: "Scope too short: rode must exceed effective depth (S > 1).",
+    swingNote: "H, R and Ø are for low water (Dmin = charted depth + bow roller height), with the whole rode length L taken as a straight line. Anchor drag and the swing of neighbouring boats are not calculated.",
   },
   de: {
     dir: "ltr",
@@ -121,6 +122,7 @@ const PACKS = {
     coursesLinkLabel: "FairHelm-Kurse",
     vhfLinkLabel: "Kostenloser UKW-Simulator",
     invalidScopeNote: "Scope zu kurz: Kettenlänge muss die effektive Tiefe überschreiten (S > 1).",
+    swingNote: "H, R und Ø gelten für Niedrigwasser (Dmin = Kartentiefe + Bugrollenhöhe), die ganze Länge L als gerade Linie gerechnet. Ein slippender Anker und die Schwingkreise der Nachbarn sind nicht berechnet.",
   },
   pl: {
     dir: "ltr",
@@ -179,6 +181,7 @@ const PACKS = {
     coursesLinkLabel: "Kursy FairHelm",
     vhfLinkLabel: "Darmowy symulator VHF",
     invalidScopeNote: "Zbyt krótki scope: łańcuch musi przekraczać głębokość efektywną (S > 1).",
+    swingNote: "H, R i Ø dotyczą niskiej wody (Dmin = głębokość z mapy + wysokość rolki), a cała długość L jest liczona jako linia prosta. Obliczenie nie obejmuje wleczenia kotwicy ani kręgów sąsiednich łodzi.",
   },
   ru: {
     dir: "ltr",
@@ -237,6 +240,7 @@ const PACKS = {
     coursesLinkLabel: "Курсы FairHelm",
     vhfLinkLabel: "Бесплатный VHF-симулятор",
     invalidScopeNote: "Scope слишком мал: длина цепи должна превышать эффективную глубину (S > 1).",
+    swingNote: "H, R и Ø посчитаны для малой воды (Dmin = глубина по карте + высота роулера), вся длина L принята за прямую. Сползание якоря и круги соседних лодок не считаются.",
   },
   es: {
     dir: "ltr",
@@ -295,6 +299,7 @@ const PACKS = {
     coursesLinkLabel: "Cursos FairHelm",
     vhfLinkLabel: "Simulador VHF gratuito",
     invalidScopeNote: "Scope demasiado corto: la cadena debe superar la profundidad efectiva (S > 1).",
+    swingNote: "H, R y Ø corresponden a la bajamar (Dmin = profundidad de la carta + altura del rodillo), con toda la longitud L como línea recta. No se calculan el garreo ni el borneo de los barcos vecinos.",
   },
   sv: {
     dir: "ltr",
@@ -353,6 +358,7 @@ const PACKS = {
     coursesLinkLabel: "FairHelm-kurser",
     vhfLinkLabel: "Gratis VHF-simulator",
     invalidScopeNote: "För kort scope: kedjan måste överstiga effektivt djup (S > 1).",
+    swingNote: "H, R och Ø gäller vid lågvatten (Dmin = sjökortsdjup + bogrullens höjd), med hela längden L räknad som en rak linje. Draggning och grannbåtarnas svängcirklar räknas inte.",
   },
   uk: {
     dir: "ltr",
@@ -411,6 +417,7 @@ const PACKS = {
     coursesLinkLabel: "Курси FairHelm",
     vhfLinkLabel: "Безкоштовний VHF-симулятор",
     invalidScopeNote: "Scope занадто малий: довжина ланцюга має перевищувати ефективну глибину (S > 1).",
+    swingNote: "H, R і Ø пораховано для малої води (Dmin = глибина за картою + висота роулера), усю довжину L взято як пряму. Сповзання якоря та кола сусідніх човнів не рахуються.",
   },
   ar: {
     dir: "rtl",
@@ -469,6 +476,7 @@ const PACKS = {
     coursesLinkLabel: "دورات FairHelm",
     vhfLinkLabel: "محاكي VHF مجاني",
     invalidScopeNote: "النطاق قصير جداً: يجب أن يتجاوز طول السلسلة العمق الفعال (S > 1).",
+    swingNote: "حُسبت H وR وØ عند انخفاض الماء (Dmin = العمق على الخريطة + ارتفاع بكرة المقدمة)، مع اعتبار الطول L كاملاً خطاً مستقيماً. لا يشمل الحساب انجراف المرساة ولا دوائر تأرجح القوارب المجاورة.",
   },
   zh: {
     dir: "ltr",
@@ -527,6 +535,7 @@ const PACKS = {
     coursesLinkLabel: "FairHelm 课程",
     vhfLinkLabel: "免费 VHF 模拟器",
     invalidScopeNote: "倍率过短：链长必须大于有效水深（S > 1）。",
+    swingNote: "H、R、Ø 按低潮计算（Dmin = 海图水深 + 船首滚轮高度），整条锚索长度 L 按直线计。不计算走锚和邻船的回转圆。",
   },
   he: {
     dir: "rtl",
@@ -585,6 +594,7 @@ const PACKS = {
     coursesLinkLabel: "קורסי FairHelm",
     vhfLinkLabel: "סימולטור VHF חינמי",
     invalidScopeNote: "Scope קצר מדי: אורך השרשרת חייב לעלות על העומק האפקטיבי (S > 1).",
+    swingNote: "H, R ו-Ø מחושבים לשפל (Dmin = עומק מהמפה + גובה גלגלת החרטום), כשכל האורך L נחשב קו ישר. גרירת עוגן ומעגלי הסירות השכנות אינם מחושבים.",
   },
 };
 

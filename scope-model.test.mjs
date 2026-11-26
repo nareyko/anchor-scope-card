@@ -12,6 +12,7 @@ import {
   feetToMeters,
   formatLength,
   horizontalDistanceM,
+  lowWaterDepthM,
   metersToFeet,
   pagesCanonicalUrl,
   rodeLengthM,
@@ -71,6 +72,40 @@ test("computeScope returns selected numbers plus 3/5/7 comparison table", () => 
   assert.equal(result.table[1].L, 49);
   assert.ok(Math.abs(result.table[2].L - 68.6) < 1e-9);
   assert.ok(result.table.every((row) => row.valid === true));
+});
+
+test("lowWaterDepthM drops the tide rise but keeps the bow height", () => {
+  assert.equal(lowWaterDepthM({ depth_m: 2, tide_rise_m: 8, bow_height_m: 1.5 }), 3.5);
+  assert.equal(lowWaterDepthM({ depth_m: 5, tide_rise_m: 0, bow_height_m: 1 }), 6);
+  assert.equal(lowWaterDepthM({ depth_m: 5, tide_rise_m: -1, bow_height_m: 1 }), 5);
+});
+
+test("swing circle is computed at low water with the rode sized for high water", () => {
+  const result = computeScope({
+    depth_m: 2,
+    tide_rise_m: 8,
+    bow_height_m: 1.5,
+    loa_m: 12,
+    scope_ratio: 3,
+  });
+  assert.equal(result.D, 11.5);
+  assert.equal(result.Dmin, 3.5);
+  assert.equal(result.L, 34.5);
+  // Right triangle at low water: hypotenuse L, vertical leg Dmin.
+  assert.ok(Math.abs(result.H ** 2 + 3.5 ** 2 - 34.5 ** 2) < 1e-9);
+  assert.equal(result.R.toFixed(1), "46.3");
+  assert.ok(result.R > horizontalDistanceM(result.L, result.D) + 12);
+  for (const row of result.table) {
+    assert.ok(Math.abs(row.H - horizontalDistanceM(row.L, result.Dmin)) < 1e-9);
+    assert.ok(Math.abs(row.R - (row.H + 12)) < 1e-9);
+    assert.equal(row.diameter, 2 * row.R);
+  }
+});
+
+test("without a tide rise the circle matches the single-depth triangle", () => {
+  const result = computeScope({ depth_m: 5, tide_rise_m: 0, bow_height_m: 1, loa_m: 10, scope_ratio: 5 });
+  assert.equal(result.Dmin, result.D);
+  assert.ok(Math.abs(result.H - horizontalDistanceM(30, 6)) < 1e-9);
 });
 
 test("metersToFeet, feetToMeters, and formatLength convert display units", () => {
@@ -168,6 +203,7 @@ test("ui-copy provides complete translations for all 10 FairHelm locales", () =>
     "coursesLinkLabel",
     "vhfLinkLabel",
     "invalidScopeNote",
+    "swingNote",
   ];
   for (const lang of LOCALES) {
     const pack = copyFor(lang);

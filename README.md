@@ -25,11 +25,14 @@ Given charted depth, expected tide rise, bow-roller height, LOA, and scope ratio
 
 | Symbol | Formula | Meaning |
 |--------|---------|---------|
-| **D** | depth + tide rise + bow height | Effective depth for scope |
+| **D** | depth + tide rise + bow height | Effective depth at high water, used for scope |
+| **Dmin** | depth + bow height | Same anchorage at low water (charted depth) |
 | **L** | \(S \times D\) | Required rode length |
-| **H** | \(\sqrt{L^2 - D^2}\) (0 if \(L \le D\)) | Horizontal distance bow → anchor |
-| **R** | \(H + \mathrm{LOA}\) | Conservative swing radius |
+| **H** | \(\sqrt{L^2 - D_{min}^2}\) (0 if \(L \le D_{min}\)) | Horizontal distance bow → anchor at low water |
+| **R** | \(H + \mathrm{LOA}\) | Swing radius |
 | **Ø** | \(2R\) | Swing circle diameter |
+
+The rode is taken as a straight line. Anchor drag and the swing of neighbouring boats are not calculated. Before 2026-11-26 the card computed H and R at the high-water depth, which printed a circle that was too small wherever the tide rise was above zero: reprint older cards.
 
 Rule-of-thumb guidance on the card: calm all-chain ≈ **3:1**, coastal overnight ≈ **5:1**, heavy weather / poor holding ≈ **7:1**.
 
